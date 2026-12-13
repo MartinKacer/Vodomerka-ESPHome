@@ -26,7 +26,8 @@ bool MBusComponent::handle_wired_link_frame_(const std::vector<uint8_t> &frame, 
 
   if (frame[0] != MBUS_WIRED_LONG_START || frame[1] != frame[2] || frame[3] != MBUS_WIRED_LONG_START ||
       frame.back() != MBUS_WIRED_STOP) {
-    ESP_LOGW(TAG, "Invalid wired long frame header: %s", format_hex_pretty(frame).c_str());
+    ESP_LOGW(TAG, "Invalid wired long frame header: bytes=%u",
+         static_cast<unsigned>(frame.size()));
     return false;
   }
 
